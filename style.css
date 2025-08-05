@@ -1,0 +1,239 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: black;
+  height: 100%;
+  width: 100%;
+}
+
+.fullscreen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.background-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70vw;   /* 缩小到70%视口宽度，可根据需要调整 */
+  height: auto;
+  max-height: 80vh;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  display: block;
+  z-index: 1;
+  box-shadow: 0 0 40px 10px rgba(0,0,0,0.25);
+}
+
+/* 🔘按钮定位在图上的“Start”位置，自行微调 */
+.start-button {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 22vh);
+  transform: translate(-50%, 0);
+  width: 200px;
+  height: 60px;
+  background: rgba(0,0,0,0.15); /* 半透明黑色便于调试 */
+  color: #00ffd0;
+  font-size: 1.4rem;
+  font-family: 'Consolas', 'monospace', 'Arial';
+  border: 2px dashed #00ffd0;
+  border-radius: 16px;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+/* 可选：hover时显示微弱亮光 */
+.start-button:hover {
+  box-shadow: 0 0 10px rgba(0, 255, 180, 0.4);
+  border-radius: 12px;
+}
+
+/* 语言污染效果样式 */
+.corrupted {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5rem;
+  color: #00ffcc;
+  user-select: none;
+  filter:
+    drop-shadow(0 0 6px #00ffcc)
+    blur(1.5px);
+  mix-blend-mode: screen;
+  animation: floatSpread 20s linear forwards;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+/* 字体扭曲和错位：多层叠加文本阴影模拟 */
+.corrupted::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  color: #009977;
+  filter: blur(0.8px);
+  z-index: -1;
+}
+
+.corrupted::after {
+  content: attr(data-text);
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  color: #00ffcc;
+  filter: blur(1px);
+  z-index: -2;
+}
+
+/* 漂浮扩散动画：逐渐扩大并慢慢模糊透明消散 */
+@keyframes floatSpread {
+  0% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 6px #00ffcc) blur(1.5px);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.3);
+    filter: drop-shadow(0 0 10px #00ffcc) blur(2.5px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+    filter: drop-shadow(0 0 15px #00ffcc) blur(4px);
+  }
+}
+
+/* 视觉压迫性-暗角 */
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,0.85) 95%);
+  mix-blend-mode: multiply;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+/* 色相旋转滤镜动态变化 */
+.filterHue {
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  filter: hue-rotate(0deg);
+  animation: hueShift 10s linear infinite;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+@keyframes hueShift {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(180deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ARAHA符号效果 */
+.araha-symbol {
+  position: fixed;
+  font-size: 6rem;
+  color: rgba(200, 50, 250, 0.1);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  pointer-events: none;
+  font-family: 'Arial Unicode MS', serif;
+  text-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+  animation: arahaPulse 10s infinite ease-in-out;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 2s;
+}
+
+@keyframes arahaPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 0.1;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(60deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.6) rotate(180deg);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(300deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(360deg);
+    opacity: 0.1;
+  }
+}
+
+/* ARAHA消息样式 */
+.araha-message {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  background: rgba(10,10,10,0.9);
+  color: #fff;
+  padding: 0.6em 1em;
+  border: 1px solid #700070;
+  font-family: monospace;
+  white-space: nowrap;
+  animation: glitchIn 1s ease-in, glitchOut 1s 4s ease-out forwards;
+  z-index: 5000;
+  opacity: 0;
+}
+
+@keyframes glitchIn {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.9); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+@keyframes glitchOut {
+  to { opacity: 0; transform: translateX(-50%) scale(1.05); }
+}
+
+/* 随机眨眼眼睛效果 */
+.mystic-eye {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  font-size: 3rem;
+  color: #ff0066;
+  text-align: center;
+  line-height: 60px;
+  animation: eyeBlink 3s infinite, eyeMove 5s infinite linear;
+  z-index: 3000;
+  opacity: 0;
+  transition: opacity 0.5s;
+  text-shadow: 0 0 10px #ff0066, 0 0 20px #ff0066;
+  pointer-events: none;
+}
+
+@keyframes eyeBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes eyeMove {
+  0% { transform: translateX(0) translateY(0) rotate(0deg); }
+  25% { transform: translateX(20px) translateY(-10px) rotate(90deg); }
+  50% { transform: translateX(-15px) translateY(15px) rotate(180deg); }
+  75% { transform: translateX(10px) translateY(-20px) rotate(270deg); }
+  100% { transform: translateX(0) translateY(0) rotate(360deg); }
+}
